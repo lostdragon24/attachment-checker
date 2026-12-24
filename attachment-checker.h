@@ -5,18 +5,18 @@
 #include <glib/gi18n.h>
 #include <gio/gio.h>
 
-// Ключи для GSettings
-#define ATTACHMENT_CHECKER_SCHEMA_ID "org.gnome.evolution.plugin.attachment-checker"
-#define ATTACHMENT_CHECKER_PATH "/org/gnome/evolution/plugin/attachment-checker/"
+typedef struct _EAttachmentStore EAttachmentStore;
 
-#define KEY_FORBIDDEN_WORDS "forbidden-words"
-#define KEY_CHECK_ATTACHMENTS "check-attachments"
-#define KEY_CHECK_MESSAGE_BODY "check-message-body"
-#define KEY_CASE_SENSITIVE "case-sensitive"
+// Структура настроек плагина (хранятся в текстовом файле)
+typedef struct {
+    gchar **forbidden_words;
+    gboolean check_attachments;
+    gboolean check_message_body;
+    gboolean case_sensitive;
+} AttachmentCheckerConfig;
 
 // Структура для UI настроек
 typedef struct {
-    GSettings *settings;
     GtkWidget *treeview;
     GtkWidget *word_add;
     GtkWidget *word_remove;
@@ -32,10 +32,13 @@ enum {
     WORD_N_COLUMNS
 };
 
-// Прототипы функций
-gchar** load_forbidden_words(GSettings *settings);
-void save_forbidden_words(GSettings *settings, gchar **words);
-gboolean check_text_for_forbidden_words(const gchar *text, gchar **forbidden_words, 
+// Конфигурация
+AttachmentCheckerConfig *attachment_checker_config_load(void);
+void attachment_checker_config_free(AttachmentCheckerConfig *config);
+gboolean attachment_checker_config_save(const AttachmentCheckerConfig *config);
+
+// Проверки
+gboolean check_text_for_forbidden_words(const gchar *text, gchar **forbidden_words,
                                          gboolean case_sensitive, gchar **found_word);
 gboolean check_attachment_names(EAttachmentStore *store, gchar **forbidden_words,
                                   gboolean case_sensitive, gchar **found_name);

@@ -3,11 +3,11 @@
     <e-plugin
       type="shlib"
       id="org.gnome.evolution.plugin.attachment-checker"
-      _name="Attachment and Message Checker"
+      name="Attachment and Message Checker"
       location="/usr/lib64/evolution/plugins/attachment-checker.so"
       module="attachment-checker">
 
-        <_description>Проверяет письма на наличие запрещённых слов в тексте и именах вложений перед отправкой.</_description>
+        <description>Проверяет письма на наличие запрещённых слов в тексте и именах вложений перед отправкой.</description>
 
         <author name="Alex S. Plotnikov" email="ldragon24@gmail.com"/>
 
@@ -23,11 +23,15 @@
         <!-- Хук для добавления страницы настроек -->
         <hook class="org.gnome.evolution.mail.config:1.0">
             <group target="prefs" id="org.gnome.evolution.mail.composerPrefs">
-                <item 
-                   type="section" 
-                   path="00.general/20.security/" 
-                   factory="e_plugin_lib_get_configure_widget"
-                   _label="Attachment and Message Checker"
+                <item
+                   type="section"
+                   path="00.general/20.security/"
+                   label="Attachment and Message Checker"
+                />
+                <item
+                   type="item"
+                   path="00.general/20.security/00.attachment_checker"
+                   factory="attachment_checker_prefs_factory"
                 />
             </group>
         </hook>
